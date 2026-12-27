@@ -215,6 +215,8 @@ with the Mistral API. The comment is updated on every push.
   documents and model. It is read from `main`, so a change takes effect after it is merged.
 - **Scope:** runs for non-draft PRs from branches in this repository by authors with write access;
   fork, bot and draft PRs are skipped. Mark a draft "Ready for review" to trigger it.
+- **Switch:** set the repository variable `AI_REVIEW_AUTO` to `off` to stop automatic reviews
+  (unset means on). Adding the label `ai-review` to a PR starts a review either way.
 - **Try locally** (prints the prompt size, calls nothing, posts nothing), from a checkout of
   docdru/ai-review:
   `GITHUB_TOKEN=$(gh auth token) python3 ai_review.py --repo docdru/plotlywaterfall --pr 1 --dry-run --config ../plotlywaterfall/.github/ai-review.toml`
